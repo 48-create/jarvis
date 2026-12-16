@@ -1,4 +1,4 @@
-name: Build JARVIS APK
+name: Build AKH APK
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.7"
+          gradle-version: "8.9"
       - name: Projekt entpacken
         run: unzip -q ./*.zip -d project
       - name: APK bauen
@@ -24,10 +24,10 @@ jobs:
         run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: JARVIS-APK
+          name: AKH-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: JARVIS Build ${{ github.run_number }}
+          name: AKH Build ${{ github.run_number }}
           files: project/app/build/outputs/apk/debug/app-debug.apk
