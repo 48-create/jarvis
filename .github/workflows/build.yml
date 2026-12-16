@@ -18,7 +18,7 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Projekt entpacken
-        run: unzip -q ./*.zip -d project
+        run: unzip -q ./AKH.zip -d project
       - name: APK bauen
         working-directory: project
         run: gradle assembleDebug --no-daemon --stacktrace
